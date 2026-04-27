@@ -1,0 +1,36 @@
+{% extends 'Boutique/base.html' %}
+
+{% block content %}
+<h2>Liste Simple des Détails</h2>
+<a href="{% url 'ajouter_detail' %}"style="background: green; color: white; padding: 10px; text-decoration: none;">
+   ➕ Ajouter Detail</a>
+   <br><br>
+<table border="1">
+    <thead>
+        <tr>
+            <th>N° Commande</th>
+            <th>Réf Produit</th>
+            <th>Quantité</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in details %}
+        <tr>
+            <td>{{ d.commande_id }}</td>
+            <td>{{ d.produit_id }}</td>
+            <td>{{ d.qcom }}</td>
+            <td>
+            <a href="{% url 'modifier_detail' d.commande_id d.produit_id %}">✏️Modifier</a>
+            <a href="{% url 'supprimer_detail' d.commande_id d.produit_id %}"style="color:red;">🗑Supprimer</a>
+            #2
+            <a href="{% url 'update' 2 d.commande_id d.produit_id  %}">✏️ Modifier 2</a>
+            <a href="{% url 'delete' 2 d.commande_id d.produit_id  %}">🗑️ Supprimer 2</a>
+        </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
